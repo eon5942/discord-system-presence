@@ -47,5 +47,10 @@ while True:
         f"in: {active_window()} | "
         f"BAT: {battery()}"
     )
-    rpc.update(details=name, start=int(psutil.boot_time()))
+    rpc.update(
+        details=name,
+        start=int(psutil.boot_time()),
+        large_image="tux",
+        large_text="Linux",
+    )
     time.sleep(15)
