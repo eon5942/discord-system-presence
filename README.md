@@ -8,6 +8,7 @@ Show live system stats as your Discord activity. Built for the [Mango](https://g
 Playing ...  OS: Linux | tmp: 122°F | cpu: 12% | ram: 47% | in: Firefox | BAT: 82%
 ```
 - **Activity name** — OS, CPU temp (°F), CPU %, RAM %, focused app, battery %
+- **Logo** — Tux
 - **Elapsed timer** — counts up from boot time (your system uptime)
 
 ## Requirements
@@ -26,7 +27,8 @@ Playing ...  OS: Linux | tmp: 122°F | cpu: 12% | ram: 47% | in: Firefox | BAT: 
    ```python
    CLIENT_ID = "123456789012345678"
    ```
-3. Run with Discord open:
+3. In that same Discord app, go to **Rich Presence > Art Assets** and upload a Tux image named `tux` (the key must match `large_image`).
+4. Run with Discord open:
    ```
    python3 presence.py
    ```
@@ -46,3 +48,4 @@ exec_once=python3 /path/to/presence.py
 - The focused-app line uses `mmsg get focusing-client`, so it needs Mango (run from a terminal it spawned).
 - Discord rate-limits activity updates to ~1 per 15 seconds, so stats aren't per-second.
 - CPU temp and battery show `n/a` when the sensor isn't present (e.g. desktops).
+- The logo won't show until you upload an asset with the exact key `tux`.
