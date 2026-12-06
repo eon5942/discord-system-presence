@@ -28,7 +28,12 @@ def active_window():
         return "n/a"
 
 rpc = Presence(CLIENT_ID)
-rpc.connect()
+while True:
+    try:
+        rpc.connect()
+        break
+    except Exception:
+        time.sleep(15)
 
 psutil.cpu_percent()
 
