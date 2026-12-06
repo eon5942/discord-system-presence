@@ -42,5 +42,5 @@ while True:
         f"in: {active_window()} | "
         f"BAT: {battery()}"
     )
-    rpc.update(details=name)
+    rpc.update(details=name, start=int(psutil.boot_time()))
     time.sleep(15)
